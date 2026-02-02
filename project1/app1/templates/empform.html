@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Manager</title>
+
+    <style>
+        .edit-btn {
+    background-color: #2196F3;   /* blue */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background-color: #f44336;   /* red */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background-color: #1976d2;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            width: 420px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        #empbtn {
+            background: #4CAF50;
+        }
+
+        #allemp {
+            background: #2196F3;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: #667eea;
+            color: #fff;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tbody tr:hover {
+            background: #f2f2f2;
+        }
+        #editbtn{
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Employee Manager</h2>
+
+        <form id="empForm">
+            <input type="text" id="empname" placeholder="Employee Name">
+            <input type="email" id="empemail" placeholder="Employee Email">
+            <input type="text" id="empsalary" placeholder="Employee Salary">
+
+            <div class="btn-group">
+                <button type="button" id="editbtn" style="display: none;">Edit Employee</button>
+                
+                <button type="button" id="empbtn">Add Employee</button>
+                <button type="button" id="allemp">Get Employees</button>
+            </div>
+
+            
+        </form>
+        <table id="ttable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Salary</th>
+                        <th>operations</th>
+
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+    </div>
+
+    <script src="{% static 'empform.js' %}"></script>
+</body>
+</html>
